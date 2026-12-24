@@ -108,12 +108,15 @@ internal static class Sorting
         _ => _ => 0d,
     };
 
+    /// <summary>The kind of item, in the words customSortConfig.json uses; null if it has none.</summary>
+    internal static string TypeName(Item item) => Matchers.FirstOrDefault(m => m.Matches(item)).Type;
+
     private static int TypeRank(Item item)
     {
         var type = IL2CPP.il2cpp_object_get_class(item.Pointer);
         if (TypeRanks.TryGetValue(type, out var rank)) return rank;
 
-        var name = Matchers.FirstOrDefault(m => m.Matches(item)).Type;
+        var name = TypeName(item);
         rank = name == null ? -1 : _typeOrder.IndexOf(name);
         if (rank < 0) rank = _typeOrder.Count + 100;
         return TypeRanks[type] = rank;

@@ -11,7 +11,11 @@ Changes how the stash sort button orders items, and can merge stacks, fold and r
 ## Different from the original
 
 - No support for the Foldables add-on.
-- **Known issue:** the right-click menu on the sort button is not confirmed to work.
+- **New: Put into cases.** Right-click the sort button to move loose stash items into the cases they belong in. It only touches your stash, never what your character carries.
+- **New: Sort into here.** Right-click a case to pick what goes in it. Cases you leave alone are chosen by their tag and type.
+- **New:** loose ammo packs, gifts and sealed weapon cases are opened first, so what is inside gets sorted too. Turn it off with "Open boxes first" in F12.
+- **New:** items you name under "Leave out for selling" in F12 stay loose.
+- A case tagged `Kappa` collects one of each item for the Collector task, found in raid only.
 
 ## Install
 
@@ -19,7 +23,7 @@ Close the game, then extract the zip from Releases into your SPT folder (the one
 
 ## Testing and help
 
-I play with a slightly different version. **This exact build has not been tested in a game yet**, so it is marked as a pre-release. Built on the 5.0 beta of 9 December 2026 and not yet played on the full release.
+I play with this version in my own game, on the full SPT 5.0.0 release.
 
 The code was written by Claude, Anthropic's AI model, at my direction. Report bugs under Issues with your `BepInEx\LogOutput.log`, and check it for your Windows username first.
 

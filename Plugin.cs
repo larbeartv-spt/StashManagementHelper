@@ -24,7 +24,7 @@ public enum SortEnum { Default, Custom }
 [Flags]
 public enum SortOptions { None = 0, Enabled = 1, Descending = 2 }
 
-[BepInPlugin("com.markosz.stashmanagementhelper", "StashManagementHelper", "0.3.0-spt5.2")]
+[BepInPlugin("com.markosz.stashmanagementhelper", "StashManagementHelper", "0.5.0-spt5.2")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;
@@ -32,6 +32,8 @@ public class Plugin : BasePlugin
     internal static ConfigEntry<SortEnum> Strategy;
     internal static ConfigEntry<bool> SortTraders, SortOtherContainers, FoldItems, MergeItems, RotateItems, FlipSortDirection;
     internal static ConfigEntry<int> SkipRows;
+    internal static ConfigEntry<bool> OpenBoxes;
+    internal static ConfigEntry<string> LeaveForSelling;
     private static ConfigEntry<SortOptions> _containerSize, _cellSize, _itemType, _weight, _value;
 
     public override void Load()
@@ -58,10 +60,17 @@ public class Plugin : BasePlugin
         _weight = Config.Bind(strategy, "Sort by item weight", SortOptions.None, "Sort by item weight");
         _value = Config.Bind(strategy, "Sort by item trader value", SortOptions.None, "Sort by trader value");
 
+        const string putAway = "(3) Put into cases";
+        OpenBoxes = Config.Bind(putAway, "Open boxes first", true,
+            "Opens loose ammo packs, gifts and sealed weapon cases in the stash before putting things away. Pin or lock one to keep it closed. Ammo packs an open task needs stay closed.");
+        LeaveForSelling = Config.Bind(putAway, "Leave out for selling", "",
+            "Items that stay loose in the stash so you can sell them. Item names as the game shows them, short or full, separated by commas.");
+
         TryEnable(new ChangeProgressPatch());
         TryEnable(new ItemSorterPatch());
         TryEnable(new FindFreeSpacePatch());
         TryEnable(new SortPanelShowPatch());
+        TryEnable(new CaseMenuPatch());
 
         ClassInjector.RegisterTypeInIl2Cpp<StashMenuBehaviour>();
         AddComponent<StashMenuBehaviour>();

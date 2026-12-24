@@ -7,7 +7,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>StashManagementHelper</AssemblyName>
     <RootNamespace>StashManagementHelper</RootNamespace>
-    <Version>0.3.0-spt5.2</Version>
+    <Version>0.5.0-spt5.2</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <!-- Keeps the builder's own folder names out of the dll -->
