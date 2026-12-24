@@ -1,40 +1,34 @@
-# StashManagementHelper
+# Stash Management Helper: unofficial SPT 5.0 port
 
-A Single Player Tushonka (SPT) plugin that enhances stash management with configurable sorting capabilities.
+An unofficial port of **[Stash Management Helper](https://github.com/Markosz22/StashManagementHelper)** by **Markosz**. All credit for the idea and design goes to them. They did not make or check this port, so please don't ask them for support. If they release their own 5.0 version, use that instead.
 
-## Features
+> Made for **SPT 5.0.0** (EFT 1.3.5.1.48982). Built and played on the 5.0 beta of 9 December 2026. The code of the full release was compared with that beta, which showed nothing that should break these mods, but they have not been played on the full release yet. Back up your profile first (`SPT_Runtime\user\profiles`). Not affiliated with SPT or Battlestate Games.
 
-### Customizable Stash Sorting
-- Create your own sorting strategy or enhance the default EFT sorting
-- Automatically fold items to optimize space
-- Merge identical item stacks
-- Smart item rotation for optimal fit
-- Configurable empty rows at the top for item dumping
-- Bottom-up sorting option  
+## What it does
 
-![{1D31F86E-3274-4D1D-B9E6-FB12E472A80E}](https://github.com/user-attachments/assets/f2339a85-65ef-4e22-9bdc-6d01b43a2270)
+Changes how the stash sort button orders items, and can merge stacks, fold and rotate items while sorting. Settings are in F12.
 
-### Sorting Strategies
-Configure sorting based on multiple criteria:
-- Container size
-- Item size
-- Item type (with customizable type ordering - Not working too great, work in progress)
-- Item weight
-- Item value
+## Different from the original
 
-![image](https://github.com/Markosz22/StashManagementHelper/assets/41615461/521ecce7-ceda-45cc-8ab2-7539cb11b550)
+- No support for the Foldables add-on.
+- **Known issue:** the right-click menu on the sort button is not confirmed to work.
 
-## Usage
+## Install
 
-1. Configure settings according to your preferences (default settings optimized for maximum space efficiency)
-2. Press the sort button
-3. Global options (1) apply to both default and custom sorting methods
-4. Right-click the sort button to open a quick-action menu:
-   - **Default Sort**: based on your configured sorting options.
-   - **Sort by Value**: sorts items by descending value.
-   - **Sort by Weight**: sorts items by descending weight.
+Close the game, then extract the zip from Releases into your SPT folder (the one with `EscapeFromTarkov.exe`). To remove it, delete the same files.
 
-### Custom Configuration
-After first use, a `customSortConfig.json` file will be generated next to the plugin DLL. This file allows you to:
-- Modify `sortOrder` to prioritize different sorting criteria
-- Customize `itemTypeOrder` to define the sequence of item types when using type-based sorting
+## Built with Claude
+
+The code was written by Claude, Anthropic's AI model, at my direction. I play with a slightly different version. **This exact build has not been tested in a game yet**, so it is marked as a pre-release. Please report bugs under Issues, with your `BepInEx\LogOutput.log`. Logs can contain your Windows username, so check before posting.
+
+## Build
+
+Needs the .NET 10 SDK and an SPT 5.0 install that has been started once.
+
+```
+dotnet build -c Release -p:SPTPath="C:\SPT"
+```
+
+## License
+
+MIT, the same as the original. See `LICENSE.txt`.
