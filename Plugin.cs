@@ -24,7 +24,7 @@ public enum SortEnum { Default, Custom }
 [Flags]
 public enum SortOptions { None = 0, Enabled = 1, Descending = 2 }
 
-[BepInPlugin("com.markosz.stashmanagementhelper", "StashManagementHelper", "0.5.0-spt5.2")]
+[BepInPlugin("com.markosz.stashmanagementhelper", "StashManagementHelper", "0.5.0-spt5.3")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource Logger;

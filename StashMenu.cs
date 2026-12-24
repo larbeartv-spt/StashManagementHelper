@@ -76,7 +76,8 @@ internal static class StashMenu
 
         if (_menu != null)
         {
-            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) Close();
+            // Also when the stash itself was closed, or the menu would stay over the next screen.
+            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1) || StashPanel() == null) Close();
             return;
         }
 
